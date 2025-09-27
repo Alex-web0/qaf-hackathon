@@ -1,0 +1,514 @@
+/* Settings Screen - High Contrast Design */
+.settings-screen {
+    width: 100%;
+    min-height: 100vh;
+    background: var(--gradient-dark);
+    color: var(--text-primary);
+    padding-top: 80px;
+}
+
+/* Header */
+.settings-header {
+    position: sticky;
+    top: 80px;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: var(--spacing-lg) var(--spacing-2xl);
+    background: var(--bg-primary);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: var(--spacing-2xl);
+    opacity: 0.95;
+}
+
+.back-button {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}
+
+.back-button:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+}
+
+.back-button:active {
+    transform: translateY(0);
+}
+
+.settings-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+    margin-right: 3rem;
+    /* Compensate for back button */
+}
+
+/* Content */
+.settings-content {
+    padding: 0 var(--spacing-2xl) var(--spacing-2xl);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Sections */
+.settings-section {
+    margin-bottom: var(--spacing-3xl);
+}
+
+.settings-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.section-icon {
+    color: var(--accent-primary);
+    margin-top: 0.125rem;
+}
+
+.section-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text-primary);
+}
+
+.section-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin: 0.25rem 0 0 0;
+    line-height: 1.4;
+}
+
+/* Settings Grid */
+.settings-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.setting-tile {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    width: 100%;
+    min-height: 72px;
+    position: relative;
+}
+
+.setting-tile:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.setting-tile:active {
+    transform: translateY(0);
+}
+
+.setting-tile.active {
+    background: var(--accent-bg);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary);
+}
+
+.tile-icon {
+    color: var(--accent-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    background: var(--accent-bg);
+    border-radius: 0.75rem;
+    border: 1px solid var(--accent-border);
+}
+
+.setting-tile.active .tile-icon {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+}
+
+.tile-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.tile-label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.tile-description {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.3;
+}
+
+.tile-indicator {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    background: transparent;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.tile-indicator.active {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+/* Accent Grid */
+.accent-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.75rem;
+}
+
+.accent-tile {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    position: relative;
+    color: var(--text-primary);
+}
+
+.accent-tile:hover {
+    background: var(--bg-hover);
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.accent-tile:active {
+    transform: translateY(0);
+}
+
+.accent-tile.active {
+    background: var(--gradient-primary);
+    border-color: var(--primary-purple);
+    box-shadow: 0 0 0 2px var(--primary-purple), 0 4px 20px rgba(157, 78, 221, 0.4);
+    transform: translateY(-2px);
+}
+
+.accent-preview {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    position: relative;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.accent-tile.active .accent-preview {
+    border-color: var(--text-primary);
+    box-shadow: 0 0 0 2px var(--primary-purple), 0 4px 15px rgba(157, 78, 221, 0.6);
+    transform: scale(1.1);
+}
+
+/* Accent Color Classes - Primary Colors */
+.accent-blue {
+    background: #4285f4;
+    position: relative;
+}
+
+.accent-teal {
+    background: #20c997;
+    position: relative;
+}
+
+.accent-indigo {
+    background: #6366f1;
+    position: relative;
+}
+
+.accent-purple {
+    background: #bf5af2;
+    position: relative;
+}
+
+/* Primary color indication with glow effect */
+.accent-tile.active .accent-blue::after,
+.accent-tile.active .accent-teal::after,
+.accent-tile.active .accent-indigo::after,
+.accent-tile.active .accent-purple::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    border-radius: 50%;
+    background: inherit;
+    filter: blur(4px);
+    opacity: 0.6;
+    z-index: -1;
+    animation: color-pulse 2s ease-in-out infinite;
+}
+
+@keyframes color-pulse {
+
+    0%,
+    100% {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+}
+
+.accent-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.accent-indicator {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--border-color);
+    background: transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.accent-indicator.active {
+    background: var(--primary-purple);
+    border-color: #FFFFFF;
+    box-shadow: 0 0 0 2px var(--primary-purple), 0 2px 8px rgba(157, 78, 221, 0.4);
+    transform: scale(1.2);
+}
+
+.accent-indicator.active::after {
+    content: '✓';
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: bold;
+    text-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Sound Toggle */
+.sound-toggle .tile-toggle {
+    width: 48px;
+    height: 28px;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    position: relative;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.sound-toggle .tile-toggle.enabled {
+    background: var(--accent-primary);
+    border-color: var(--accent-primary);
+}
+
+.toggle-thumb {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.2s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.tile-toggle.enabled .toggle-thumb {
+    transform: translateX(20px);
+}
+
+/* App Info */
+.settings-info {
+    text-align: center;
+    padding: 2rem;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    margin-top: 2rem;
+}
+
+.app-version {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem 0;
+}
+
+.app-description {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Mobile Responsive */
+@media (max-width: 640px) {
+    .settings-content {
+        padding: 1rem;
+    }
+
+    .settings-header {
+        padding: 0.75rem 1rem;
+    }
+
+    .settings-title {
+        font-size: 1.25rem;
+        margin-right: 2.5rem;
+    }
+
+    .back-button {
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0.625rem;
+    }
+
+    .accent-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-header {
+        margin-bottom: 1rem;
+    }
+
+    .settings-section {
+        margin-bottom: 2rem;
+    }
+}
+
+/* Large Screen Optimizations */
+@media (min-width: 1024px) {
+    .settings-grid {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+    .accent-grid {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 600px;
+    }
+
+    .settings-content {
+        padding: 2rem;
+    }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+
+    .setting-tile,
+    .accent-tile {
+        border-width: 2px;
+    }
+
+    .setting-tile:hover,
+    .accent-tile:hover {
+        border-width: 2px;
+    }
+
+    .tile-indicator,
+    .accent-indicator {
+        border-width: 3px;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+    .setting-tile,
+    .accent-tile,
+    .back-button,
+    .tile-toggle,
+    .toggle-thumb,
+    .tile-indicator,
+    .accent-indicator {
+        transition: none;
+    }
+
+    .setting-tile:hover,
+    .accent-tile:hover,
+    .back-button:hover {
+        transform: none;
+    }
+}
+
+/* Focus States for Accessibility */
+.setting-tile:focus-visible,
+.accent-tile:focus-visible,
+.back-button:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* RTL Support */
+[dir="rtl"] .settings-header {
+    direction: rtl;
+}
+
+[dir="rtl"] .section-header {
+    direction: rtl;
+}
+
+[dir="rtl"] .setting-tile {
+    direction: rtl;
+}
+
+[dir="rtl"] .accent-indicator {
+    right: auto;
+    left: 0.75rem;
+}
+
+[dir="rtl"] .settings-title {
+    margin-right: 0;
+    margin-left: 3rem;
+}

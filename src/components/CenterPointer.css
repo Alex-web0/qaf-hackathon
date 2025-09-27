@@ -1,0 +1,122 @@
+/* CenterPointer.css */
+.center-pointer {
+    position: fixed;
+    left: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0.7;
+}
+
+.center-pointer.active {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.pointer-arrow {
+    position: relative;
+    color: var(--neon-purple);
+    filter: drop-shadow(0 0 10px var(--neon-purple));
+    animation: pulse-arrow 2s infinite ease-in-out;
+}
+
+.center-pointer.active .pointer-arrow {
+    color: var(--light-purple);
+    filter: drop-shadow(0 0 20px var(--light-purple));
+    animation: active-pulse 1.5s infinite ease-in-out;
+}
+
+.arrow-shape {
+    transition: all 0.3s ease;
+}
+
+.pointer-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, rgba(191, 90, 242, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: glow-pulse 2s infinite ease-in-out;
+}
+
+.center-pointer.active .pointer-glow {
+    background: radial-gradient(circle, rgba(224, 170, 255, 0.4) 0%, transparent 70%);
+    animation: active-glow 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-arrow {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.7;
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 1;
+    }
+}
+
+@keyframes active-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.9;
+    }
+}
+
+@keyframes glow-pulse {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.3;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.6;
+    }
+}
+
+@keyframes active-glow {
+
+    0%,
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.4;
+    }
+
+    50% {
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.8;
+    }
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    .center-pointer {
+        left: 1rem;
+    }
+
+    .pointer-arrow svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .pointer-glow {
+        width: 45px;
+        height: 45px;
+    }
+}

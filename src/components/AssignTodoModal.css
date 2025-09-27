@@ -1,0 +1,382 @@
+/* AssignTodoModal.css */
+.assign-todo-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    direction: rtl;
+}
+
+.assign-todo-modal {
+    background: var(--dark-black);
+    border: 1px solid rgba(191, 90, 242, 0.3);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
+    animation: modal-slide-up 0.3s ease-out;
+}
+
+@keyframes modal-slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Header */
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(191, 90, 242, 0.2);
+    background: rgba(191, 90, 242, 0.02);
+}
+
+.modal-header h3 {
+    margin: 0;
+    color: var(--neon-purple);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.close-button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(191, 90, 242, 0.3);
+    background: rgba(191, 90, 242, 0.1);
+    color: var(--accent-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-button:hover {
+    background: rgba(191, 90, 242, 0.2);
+    border-color: rgba(191, 90, 242, 0.5);
+    transform: scale(1.05);
+}
+
+/* Form */
+.assign-form {
+    padding: 1.5rem;
+    overflow-y: auto;
+    max-height: calc(90vh - 120px);
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--neon-purple);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid rgba(191, 90, 242, 0.3);
+    border-radius: 8px;
+    background: rgba(191, 90, 242, 0.05);
+    color: var(--light-purple);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    resize: vertical;
+    direction: rtl;
+    font-size: 16px;
+    /* Prevent iOS zoom */
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 0 3px rgba(191, 90, 242, 0.1);
+    background: rgba(191, 90, 242, 0.08);
+}
+
+.form-group input.error,
+.form-group select.error {
+    border-color: var(--error-red);
+    box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.1);
+}
+
+.error-message {
+    display: block;
+    color: var(--error-red);
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+/* Assignee Selector */
+.assignee-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.assignee-selector select {
+    cursor: pointer;
+}
+
+.selected-member {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    background: rgba(191, 90, 242, 0.1);
+    border: 1px solid rgba(191, 90, 242, 0.2);
+    border-radius: 8px;
+    color: var(--light-purple);
+    font-size: 0.9rem;
+}
+
+.selected-member span {
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-left: auto;
+}
+
+/* Form Row */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Priority Selector */
+.priority-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(191, 90, 242, 0.05);
+    border: 2px solid rgba(191, 90, 242, 0.3);
+    border-radius: 8px;
+    padding-right: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+.priority-selector:focus-within {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 0 3px rgba(191, 90, 242, 0.1);
+    background: rgba(191, 90, 242, 0.08);
+}
+
+.priority-selector select {
+    border: none;
+    background: none;
+    padding: 0.875rem 0 0.875rem 1rem;
+    flex: 1;
+}
+
+.priority-selector select:focus {
+    outline: none;
+    box-shadow: none;
+    background: none;
+}
+
+/* Date Selector */
+.date-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(191, 90, 242, 0.05);
+    border: 2px solid rgba(191, 90, 242, 0.3);
+    border-radius: 8px;
+    padding-right: 0.875rem;
+    transition: all 0.3s ease;
+}
+
+.date-selector:focus-within {
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 0 3px rgba(191, 90, 242, 0.1);
+    background: rgba(191, 90, 242, 0.08);
+}
+
+.date-selector input {
+    border: none;
+    background: none;
+    padding: 0.875rem 0 0.875rem 1rem;
+    flex: 1;
+    color-scheme: dark;
+}
+
+.date-selector input:focus {
+    outline: none;
+    box-shadow: none;
+    background: none;
+}
+
+/* Attribution Notice */
+.attribution-notice {
+    background: rgba(191, 90, 242, 0.08);
+    border: 1px solid rgba(191, 90, 242, 0.2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.attribution-notice p {
+    margin: 0;
+    color: var(--accent-purple);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Actions */
+.modal-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(191, 90, 242, 0.2);
+}
+
+.cancel-button {
+    flex: 1;
+    padding: 0.875rem 1.5rem;
+    border: 2px solid rgba(191, 90, 242, 0.4);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--neon-purple);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cancel-button:hover {
+    background: rgba(191, 90, 242, 0.1);
+    border-color: var(--neon-purple);
+}
+
+.assign-button {
+    flex: 2;
+    padding: 0.875rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    background: var(--gradient-accent);
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(191, 90, 242, 0.4);
+}
+
+.assign-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(191, 90, 242, 0.6);
+}
+
+.assign-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 0 4px 15px rgba(191, 90, 242, 0.2);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .assign-todo-overlay {
+        padding: 0;
+        align-items: stretch;
+    }
+
+    .assign-todo-modal {
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+        max-width: none;
+        animation: modal-slide-up-mobile 0.3s ease-out;
+    }
+
+    @keyframes modal-slide-up-mobile {
+        from {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .modal-header {
+        padding: 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .modal-header h3 {
+        font-size: 1.2rem;
+    }
+
+    .assign-form {
+        padding: 1rem;
+        max-height: none;
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .modal-actions {
+        position: sticky;
+        bottom: 0;
+        background: var(--dark-black);
+        margin: 0 -1rem -1rem;
+        padding: 1rem;
+        border-top: 1px solid rgba(191, 90, 242, 0.2);
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .cancel-button,
+    .assign-button {
+        flex: none;
+    }
+
+    .attribution-notice {
+        margin-bottom: 1rem;
+    }
+}

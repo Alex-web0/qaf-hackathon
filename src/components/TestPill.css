@@ -1,0 +1,257 @@
+/* TestPill.css */
+.test-pill {
+    background: var(--gradient-card);
+    border: 2px solid var(--primary-purple);
+    border-radius: 30px;
+    padding: 1.5rem 2rem;
+    margin: 0.5rem 0;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), 0 0 15px rgba(157, 78, 221, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.test-pill.focused {
+    border-color: var(--neon-purple);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(191, 90, 242, 0.6);
+    background: var(--gradient-primary);
+}
+
+.test-pill.unfocused {
+    border-color: var(--dark-purple);
+    background: var(--gradient-purple-black);
+}
+
+.test-pill.completed {
+    background: linear-gradient(135deg, var(--dark-purple) 0%, var(--secondary-purple) 50%, var(--primary-purple) 100%);
+    border-color: var(--light-purple);
+    opacity: 0.8;
+}
+
+.test-pill.completed::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(45deg, transparent 40%, rgba(224, 170, 255, 0.1) 50%, transparent 60%);
+    pointer-events: none;
+}
+
+.pill-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.test-icon {
+    font-size: 2rem;
+    width: 3rem;
+    height: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--gradient-accent);
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3);
+    flex-shrink: 0;
+}
+
+.test-info {
+    flex: 1;
+    text-align: right;
+}
+
+.test-question {
+    margin: 0 0 1rem 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    text-shadow: 0 0 10px rgba(191, 90, 242, 0.5);
+}
+
+.wellbeing-rating {
+    margin-top: 1rem;
+}
+
+.rating-prompt {
+    margin: 0 0 1rem 0;
+    font-size: 1.1rem;
+    color: var(--light-purple);
+    text-align: center;
+}
+
+.emoji-options {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+}
+
+.emoji-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.8rem 0.6rem;
+    background: var(--rich-black);
+    border: 2px solid var(--primary-purple);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 4rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.emoji-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--accent-purple);
+    background: rgba(157, 78, 221, 0.3);
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.3);
+}
+
+.emoji-btn.selected {
+    border-color: var(--neon-purple);
+    background: var(--gradient-accent);
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(157, 78, 221, 0.4);
+}
+
+.emoji {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+.emoji-label {
+    font-size: 0.75rem;
+    color: var(--light-purple);
+    text-align: center;
+    font-weight: 500;
+}
+
+.emoji-btn.selected .emoji-label {
+    color: white;
+    font-weight: 600;
+}
+
+.completed-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    justify-content: center;
+    padding: 1rem;
+    background: var(--rich-black);
+    border-radius: 15px;
+    border: 1px solid var(--accent-purple);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.selected-emoji {
+    font-size: 2rem;
+}
+
+.rating-text {
+    font-size: 1.1rem;
+    color: var(--light-purple);
+    font-weight: 600;
+}
+
+.completion-indicator {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--gradient-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+    flex-shrink: 0;
+}
+
+.check-icon {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+/* Compact Test Design */
+.test-pill.compact {
+    padding: 0.8rem 1.2rem;
+    border-radius: 20px;
+    opacity: 0.7;
+    transform: scale(0.9);
+    margin: 0.3rem 0;
+    cursor: default;
+}
+
+.test-pill.compact:hover {
+    opacity: 0.8;
+    transform: scale(0.92);
+}
+
+.compact-content {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.compact-content .test-icon {
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.2rem;
+}
+
+.compact-info {
+    flex: 1;
+}
+
+.compact-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--accent-purple);
+    line-height: 1.2;
+}
+
+/* Clickable completed tests */
+.test-pill.completed.clickable {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.test-pill.completed.clickable:hover {
+    transform: scale(0.94);
+    opacity: 1;
+    border-color: var(--accent-purple);
+}
+
+.rating-preview {
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+.view-details-hint {
+    font-size: 0.75rem;
+    color: var(--accent-purple);
+    opacity: 0.8;
+    font-style: italic;
+    margin-top: 0.2rem;
+    display: block;
+}
+
+.completion-indicator {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.completion-indicator:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(157, 78, 221, 0.6);
+}
